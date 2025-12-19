@@ -7,8 +7,10 @@
 
   // Funcție pentru a adăuga event listeners la toate imaginile din galerie
   function initLightbox() {
-    // Selectează toate imaginile din gallery
-    const galleryImages = document.querySelectorAll('.image-card img, .gallery-grid img');
+    // Selectează toate imaginile din gallery (Galerie.html și index.html)
+    const galleryImages = document.querySelectorAll(
+      '.image-card img, .gallery-grid img, .gallery-grid-five img, .gallery-row img'
+    );
 
     galleryImages.forEach(img => {
       img.style.cursor = 'pointer';

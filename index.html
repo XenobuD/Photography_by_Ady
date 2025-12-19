@@ -141,5 +141,16 @@
       document.body.style.transform = `scale(1.02) translate(${x}px, ${y}px)`;
     });
   </script>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- Lightbox Script -->
+  <script src="lightbox.js"></script>
+
 </body>
 </html>

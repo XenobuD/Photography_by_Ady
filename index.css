@@ -556,6 +556,75 @@ footer {
   opacity: 0.9;
 }
 
+/* ===== LIGHTBOX STYLING ===== */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  animation: fadeIn 0.3s ease;
+}
+
+.lightbox-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 90%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: zoomIn 0.3s ease;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000;
+  transition: 0.3s;
+  user-select: none;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus {
+  color: #ff0077;
+  transform: scale(1.2);
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  max-width: 80%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
 /* Mobile Responsive Design */
 @media (max-width: 768px) {
   /* Header și Navigation */
@@ -594,19 +663,33 @@ footer {
     line-height: 1.6;
   }
 
-  /* Gallery Grid (5 images layout) */
+  /* Gallery Grid (5 images layout) - 2x2 grid pe mobile */
   .gallery-grid-five {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
-    gap: 15px;
+    gap: 10px;
     max-width: 100%;
+    padding: 15px;
   }
 
+  .gallery-grid-five img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    cursor: pointer;
+  }
+
+  /* Prima imagine - full width */
+  .gallery-grid-five img:nth-child(1) {
+    grid-column: 1 / -1;
+    height: 200px;
+  }
+
+  /* Restul imaginilor 2x2 */
   .gallery-grid-five .center-img,
   .gallery-grid-five .side-img {
-    grid-column: 1;
+    grid-column: auto;
     grid-row: auto;
-    max-height: 250px;
   }
 
   /* Horizontal Strip (Slider) */
@@ -617,6 +700,20 @@ footer {
   .horizontal-strip h2 {
     font-size: 1.8rem;
     margin-bottom: 20px;
+  }
+
+  /* Gallery Row - 2x2 grid pe mobile */
+  .gallery-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .gallery-row img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    cursor: pointer;
   }
 
   .slider-container {
