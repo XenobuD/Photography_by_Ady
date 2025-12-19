@@ -62,7 +62,27 @@ fileInput.addEventListener('change', (e) => {
 });
 
 function handleFiles(files) {
-  selectedFiles = [...selectedFiles, ...files];
+  const MAX_SIZE = 10 * 1024 * 1024; // 10MB in bytes
+  const validFiles = [];
+  const rejectedFiles = [];
+
+  files.forEach(file => {
+    if (file.size > MAX_SIZE) {
+      rejectedFiles.push({
+        name: file.name,
+        size: (file.size / 1024 / 1024).toFixed(2) + 'MB'
+      });
+    } else {
+      validFiles.push(file);
+    }
+  });
+
+  if (rejectedFiles.length > 0) {
+    const msg = rejectedFiles.map(f => `${f.name} (${f.size})`).join('\n');
+    alert(`Următoarele imagini sunt prea mari (max 10MB):\n\n${msg}\n\nComprimă-le și încearcă din nou.`);
+  }
+
+  selectedFiles = [...selectedFiles, ...validFiles];
   renderPreviews();
   uploadBtn.disabled = selectedFiles.length === 0;
 }
