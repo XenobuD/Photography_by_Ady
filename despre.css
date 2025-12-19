@@ -323,59 +323,84 @@ footer {
 
 /* Mobile Responsive Design */
 @media (max-width: 768px) {
-  /* Header și Navigation */
+  /* Body - fix decalaje */
+  body {
+    display: block;
+    padding: 80px 10px 20px;
+    align-items: flex-start;
+  }
+
+  /* Header - fix poziționare */
   header {
-    flex-direction: column;
-    padding: 15px;
-    gap: 15px;
-  }
-
-  .site-logo {
-    font-size: 1.5rem;
-  }
-
-  .logo-sub {
-    font-size: 0.6rem;
-  }
-
-  nav ul {
-    flex-direction: column;
-    gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    transform: none;
+    border-radius: 0;
+    padding: 12px 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 
-  nav a {
-    padding: 10px 15px;
-    font-size: 0.95rem;
+  .image-nav {
+    flex-direction: row;
+    gap: 15px;
+    flex-wrap: wrap;
   }
 
-  /* Content Wrapper */
+  .image-nav a {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  /* Content Wrapper - fix layout */
   .content-wrapper {
     flex-direction: column;
-    padding: 20px 15px;
+    padding: 0;
+    max-width: 100%;
+    gap: 20px;
+  }
+
+  /* Image Columns - ascunde pe mobile sau le face mai mici */
+  .image-column {
+    display: none; /* Ascunde coloanele laterale pe mobile */
   }
 
   .image-column.right {
-    order: -1;
-    margin-bottom: 30px;
+    display: none;
   }
 
-  .image-column img {
+  /* Book Layout - centrat și responsive */
+  .book-layout {
     max-width: 100%;
-    height: auto;
+    padding: 25px 20px;
+    margin: 0;
+    border-radius: 8px;
   }
 
-  .text-column {
-    padding: 20px 15px;
-  }
-
-  .text-column h2 {
+  h1 {
     font-size: 1.8rem;
+    margin-bottom: 15px;
   }
 
-  .text-column p {
+  strong {
+    font-size: 1.2rem;
+  }
+
+  p {
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.7;
+    text-align: left;
+    margin-bottom: 15px;
+  }
+
+  .contact-info {
+    margin-top: 30px;
+    font-size: 1rem;
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
   }
 
   /* Footer */
@@ -396,6 +421,7 @@ footer {
 
   footer {
     padding: 30px 15px 15px;
+    margin-top: 30px;
   }
 
   .footer-bottom {
