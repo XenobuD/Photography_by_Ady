@@ -1,0 +1,17 @@
+# Imagini - vor fi pe Cloudinary, nu pe GitHub
+Imagini_Galerie/
+Imagini Galerie/
+
+# Node modules daca vei folosi
+node_modules/
+
+# Fisiere de configurare cu API keys
+.env
+.env.local
+config.js
+
+# Fisiere temporare
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
