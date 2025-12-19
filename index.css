@@ -680,7 +680,16 @@ footer {
     border-radius: 8px;
   }
 
-  /* Toate imaginile pe o coloană */
+  /* Reset toate pozițiile din desktop - toate imaginile pe o coloană */
+  .gallery-grid-five img:nth-child(1),
+  .gallery-grid-five img:nth-child(2),
+  .gallery-grid-five img:nth-child(3),
+  .gallery-grid-five img:nth-child(4),
+  .gallery-grid-five img:nth-child(5) {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
   .gallery-grid-five .center-img,
   .gallery-grid-five .side-img {
     grid-column: 1;
