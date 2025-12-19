@@ -111,7 +111,6 @@ async function uploadImages() {
       const formData = new FormData();
       formData.append('file', file);
       formData.append('upload_preset', CONFIG.cloudinary.uploadPreset);
-      formData.append('folder', 'adita-gallery');
 
       const cloudinaryResponse = await fetch(
         `https://api.cloudinary.com/v1_1/${CONFIG.cloudinary.cloudName}/image/upload`,
@@ -123,8 +122,15 @@ async function uploadImages() {
 
       const cloudinaryData = await cloudinaryResponse.json();
 
+      // Log pentru debug
+      console.log('Cloudinary response:', cloudinaryData);
+
+      if (cloudinaryData.error) {
+        throw new Error(cloudinaryData.error.message || 'Eroare Cloudinary');
+      }
+
       if (!cloudinaryData.secure_url) {
-        throw new Error('Eroare la upload pe Cloudinary');
+        throw new Error('Eroare la upload pe Cloudinary - lipsește URL');
       }
 
       // Save to Supabase
@@ -135,7 +141,7 @@ async function uploadImages() {
           category: category,
           cloudinary_url: cloudinaryData.secure_url,
           cloudinary_public_id: cloudinaryData.public_id,
-          display_order: Date.now() + i
+          display_order: Math.floor(Date.now() / 1000) + i // Unix timestamp in seconds
         });
 
       if (error) throw error;
