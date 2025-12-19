@@ -556,18 +556,174 @@ footer {
   opacity: 0.9;
 }
 
+/* Mobile Responsive Design */
 @media (max-width: 768px) {
+  /* Header și Navigation */
+  header {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .site-logo {
+    font-size: 1.5rem;
+  }
+
+  .logo-sub {
+    font-size: 0.6rem;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .main-nav a {
+    padding: 10px 15px;
+    font-size: 0.95rem;
+  }
+
+  /* Intro Text */
+  .intro-text {
+    padding: 30px 15px;
+  }
+
+  .intro-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  /* Gallery Grid (5 images layout) */
+  .gallery-grid-five {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .gallery-grid-five .center-img,
+  .gallery-grid-five .side-img {
+    grid-column: 1;
+    grid-row: auto;
+    max-height: 250px;
+  }
+
+  /* Horizontal Strip (Slider) */
+  .horizontal-strip {
+    padding: 30px 10px;
+  }
+
+  .horizontal-strip h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .slider-container {
+    padding: 0 10px;
+  }
+
+  .slider img {
+    max-height: 250px;
+  }
+
+  .prev, .next {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  /* Info Section */
+  .info-section {
+    padding: 30px 15px;
+  }
+
+  .info-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .info-section p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 40px 15px;
+  }
+
+  .cta-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .cta-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+
+  /* Footer */
   .footer-content {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 30px;
   }
 
   .footer-section h3 {
     width: 100%;
+    font-size: 1.1rem;
+  }
+
+  .footer-section p {
+    font-size: 0.95rem;
   }
 
   footer {
     padding: 30px 15px 15px;
+  }
+
+  .footer-bottom {
+    font-size: 0.85rem;
+  }
+
+  /* Intro Animation */
+  .intro h1 {
+    font-size: 2rem;
+  }
+
+  .site-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Extra Small Devices (phones, less than 480px) */
+@media (max-width: 480px) {
+  .site-logo {
+    font-size: 1.2rem;
+  }
+
+  .intro-text p {
+    font-size: 1rem;
+  }
+
+  .horizontal-strip h2,
+  .info-section h2,
+  .cta-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .slider img {
+    max-height: 200px;
+  }
+
+  .prev, .next {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .cta-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
   }
 }
 

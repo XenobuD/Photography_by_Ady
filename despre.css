@@ -257,16 +257,7 @@ h1 {
   transform: scale(1.05) rotate(-2deg);
 }
 
-@media (max-width: 768px) {
-  .content-wrapper {
-    flex-direction: column;
-  }
-
-  .image-column.right {
-    order: -1;
-    margin-bottom: 30px;
-  }
-}
+/* Old media query removed - consolidated at bottom */
 
 /* ===== FOOTER STYLING ===== */
 footer {
@@ -330,18 +321,104 @@ footer {
   opacity: 0.9;
 }
 
+/* Mobile Responsive Design */
 @media (max-width: 768px) {
+  /* Header și Navigation */
+  header {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .site-logo {
+    font-size: 1.5rem;
+  }
+
+  .logo-sub {
+    font-size: 0.6rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  nav a {
+    padding: 10px 15px;
+    font-size: 0.95rem;
+  }
+
+  /* Content Wrapper */
+  .content-wrapper {
+    flex-direction: column;
+    padding: 20px 15px;
+  }
+
+  .image-column.right {
+    order: -1;
+    margin-bottom: 30px;
+  }
+
+  .image-column img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .text-column {
+    padding: 20px 15px;
+  }
+
+  .text-column h2 {
+    font-size: 1.8rem;
+  }
+
+  .text-column p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Footer */
   .footer-content {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 25px;
   }
 
   .footer-section h3 {
     width: 100%;
+    font-size: 1.1rem;
+  }
+
+  .footer-section p {
+    font-size: 0.95rem;
   }
 
   footer {
     padding: 30px 15px 15px;
+  }
+
+  .footer-bottom {
+    font-size: 0.85rem;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+  .site-logo {
+    font-size: 1.2rem;
+  }
+
+  .text-column h2 {
+    font-size: 1.5rem;
+  }
+
+  .text-column p {
+    font-size: 0.95rem;
+  }
+
+  .content-wrapper {
+    padding: 15px 10px;
   }
 }
 
