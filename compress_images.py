@@ -17,7 +17,9 @@ MAX_SIZE_MB = 5  # Dimensiune maximă țintă în MB
 FOLDERS = [
     'Imagini',
     'Add la index',
-    'image 4 slider'
+    'image 4 slider',
+    'Imagini Despre',
+    'Flip Image'
 ]
 
 def compress_image(image_path):
