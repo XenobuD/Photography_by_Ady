@@ -2,7 +2,9 @@
 [build]
   publish = "."
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Asset optimization
+[build.processing]
+  skip_processing = false
+
+[build.processing.images]
+  compress = true
