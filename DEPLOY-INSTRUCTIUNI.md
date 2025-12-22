@@ -59,7 +59,7 @@
 3. Verifică că imaginile se încarcă corect
 4. **IMPORTANT**: Testează Admin Panel:
    - Mergi pe `https://SITE-URL/admin.html`
-   - Login cu parola: **Adita2025!**
+   - Login cu parola: **######!**
    - Încearcă să urci o imagine de test
    - Verifică că apare în galerie
 
