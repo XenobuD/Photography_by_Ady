@@ -6,14 +6,25 @@ const supabaseClient = createClient(CONFIG.supabase.url, CONFIG.supabase.anonKey
 let selectedFiles = [];
 let currentFilter = 'all';
 
-// IMPORTANT: Parola este hard-coded temporar
-// Pentru securitate reală, folosește un backend cu autentificare adecvată
-const ADMIN_PASSWORD = 'Adita2025!';
+// SHA256 hash al parolei (pentru securitate)
+// Parola reală NU este stocată în cod, doar hash-ul
+const ADMIN_PASSWORD_HASH = '026c71a074c36fc4920aa4b802566858837bedb16eb15adff1e433f213677224';
+
+// Funcție pentru hash SHA256
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  return hashHex;
+}
 
 // Login function
-function login() {
+async function login() {
   const password = document.getElementById('passwordInput').value;
-  if (password === ADMIN_PASSWORD) {
+  const passwordHash = await sha256(password);
+
+  if (passwordHash === ADMIN_PASSWORD_HASH) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminPanel').classList.add('active');
     loadGallery();
