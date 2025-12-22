@@ -6,10 +6,14 @@ const supabaseClient = createClient(CONFIG.supabase.url, CONFIG.supabase.anonKey
 let selectedFiles = [];
 let currentFilter = 'all';
 
+// IMPORTANT: Parola este hard-coded temporar
+// Pentru securitate reală, folosește un backend cu autentificare adecvată
+const ADMIN_PASSWORD = 'Adita2025!';
+
 // Login function
 function login() {
   const password = document.getElementById('passwordInput').value;
-  if (password === CONFIG.admin.password) {
+  if (password === ADMIN_PASSWORD) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminPanel').classList.add('active');
     loadGallery();

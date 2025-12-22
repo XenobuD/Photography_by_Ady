@@ -159,11 +159,22 @@
   <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
-<!-- Include Config -->
-<script src="config.public.js"></script>
-
 <!-- Supabase JS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Config inline - API keys sunt sigure pentru frontend -->
+<script>
+  const CONFIG = {
+    supabase: {
+      url: 'https://pikxiocodpkklqdbbdbk.supabase.co',
+      anonKey: 'sb_publishable_GxoIgUFgZMw3fo5BhGtQzg_-h66RdR-'
+    },
+    cloudinary: {
+      cloudName: 'dl0drwkfg',
+      uploadPreset: 'photography_gallery'
+    }
+  };
+</script>
 
 <!-- Original Gallery JS -->
 <script src="JscriptG.js"></script>
