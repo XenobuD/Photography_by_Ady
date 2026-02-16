@@ -1,30 +1,22 @@
 // Initialize Supabase
 const { createClient } = supabase;
-const supabaseClient = createClient(CONFIG.supabase.url, CONFIG.supabase.anonKey);
+const localConfig = require('./config.local.js');
+const supabaseClient = createClient(localConfig.supabase.url, localConfig.supabase.anonKey);
 
 // Global variables
 let selectedFiles = [];
 let currentFilter = 'all';
 
-// SHA256 hash al parolei (pentru securitate)
-// Parola reală NU este stocată în cod, doar hash-ul
-const ADMIN_PASSWORD_HASH = '026c71a074c36fc4920aa4b802566858837bedb16eb15adff1e433f213677224';
+// Hash-ul parolei admin este acum în config.local.js (bcrypt hash)
+const bcrypt = require('bcryptjs');
+const ADMIN_PASSWORD_HASH = localConfig.adminPasswordHash;
 
-// Funcție pentru hash SHA256
-async function sha256(message) {
-  const msgBuffer = new TextEncoder().encode(message);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-  return hashHex;
-}
+
 
 // Login function
-async function login() {
+function login() {
   const password = document.getElementById('passwordInput').value;
-  const passwordHash = await sha256(password);
-
-  if (passwordHash === ADMIN_PASSWORD_HASH) {
+  if (bcrypt.compareSync(password, ADMIN_PASSWORD_HASH)) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminPanel').classList.add('active');
     loadGallery();
@@ -148,7 +140,7 @@ async function uploadImages() {
       formData.append('upload_preset', CONFIG.cloudinary.uploadPreset);
 
       const cloudinaryResponse = await fetch(
-        `https://api.cloudinary.com/v1_1/${CONFIG.cloudinary.cloudName}/image/upload`,
+        `https://api.cloudinary.com/v1_1/${localConfig.cloudinary.cloudName}/image/upload`,
         {
           method: 'POST',
           body: formData
@@ -266,6 +258,7 @@ async function deleteImage(imageId, publicId) {
 
     // Note: Pentru a șterge și din Cloudinary, folosește publicId
     // Cloudinary free tier necesită API secret pentru delete
+    // Folosește localConfig.cloudinary.apiSecret când e nevoie
     // Deocamdată ștergem doar din database
     console.log('Cloudinary public_id for manual deletion:', publicId);
 
